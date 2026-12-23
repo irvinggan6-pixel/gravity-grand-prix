@@ -1,12 +1,10 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// Gravity Grand Prix III — make.fun kart racer entry (Node 22, standard library only).
+// The game is this directory's game/ folder: one offline static page (game/index.html, no
+// library, no network request) — a top-down kart racer where the island flips Sunny -> Sunset
+// -> Neon Night every lap, grip changes with the light, boost pads and bananas relocate, and
+// drifting charges a boost against 5 AI rivals over 3 laps. This program hands it in: it
+// copies game/ and screenshots/ from beside this file to /output and writes
+// /output/dossier.json, the summary the judge reads, with the vendored make.fun library.
 //
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
@@ -38,11 +36,14 @@ const caps: DossierCaps = {
   game_max_bytes: 50331648,
   game_path_max_bytes: 1000,
 };
+const entryTitle = 'Gravity Grand Prix III';
+console.log(`${entryTitle}: handing in game/index.html (3 laps, island flips every lap)`);
 try {
   writeFileSync(
     join(out, 'dossier.json'),
     buildDossier(out, caps),
   );
+  console.log(`${entryTitle}: dossier.json written to ${out}`);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   // buildDossier stops at its first refusal; print every one, each path with the cap it is over, and exit 1. The
